@@ -13,7 +13,7 @@ export const profile = {
   status: 'Open to a 6-month internship',
   sentence: 'Software engineer at 1337, open to a six-month internship.',
   intro:
-    "I'm Abdelhak, a software engineer at 1337. I start from the people and the process, model the data and the rules, then build the whole system: API, database, real-time layer and interface, then ship it in containers behind TLS. I care about what happens when things go wrong: two users clicking at once, a failed upload, a revoked permission.",
+    "I'm Abdelhak, a software engineer at 1337. I start from the people and the process, model the data and the rules, then build the whole system: API, database, real-time layer and interface, then ship it in containers behind TLS.",
   tagline:
     'Software engineer who designs systems end to end: domain modeling, transactional backends with NestJS and PostgreSQL, React interfaces, and Docker deployments.',
   proof: [
