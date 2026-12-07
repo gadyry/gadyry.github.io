@@ -1,0 +1,56 @@
+---
+import { skills } from '../data/profile';
+---
+<section class="card" id="stack" aria-labelledby="stack-main-title">
+  <div class="card-head">
+    <span class="tag">Technologies</span>
+    <h2 id="stack-main-title">The tools behind this work</h2>
+  </div>
+  <ul class="groups">
+    {skills.map((g, i) => (
+      <li class="group">
+        <h3>{g.group}</h3>
+        <ul class="chips">
+          {g.items.map((s) => <li>{s}</li>)}
+        </ul>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .groups {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .group {
+    display: grid;
+    align-content: start;
+    gap: 16px;
+    padding: 24px;
+    border-radius: var(--radius-s);
+    background: var(--surface-2);
+  }
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.2rem;
+  }
+  .chips li {
+    background: var(--surface);
+  }
+  @media (max-width: 1100px) {
+    .groups {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .groups {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

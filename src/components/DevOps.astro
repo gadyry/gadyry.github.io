@@ -1,0 +1,215 @@
+---
+import { inception } from '../data/profile';
+
+// The path one HTTPS request takes through the stack.
+const path = [
+  { name: 'Browser', port: 'HTTPS', note: 'the only way in' },
+  { name: 'NGINX', port: ':443', note: 'TLS 1.2 / 1.3' },
+  { name: 'PHP-FPM', port: ':9000', note: 'FastCGI, internal' },
+  { name: 'MariaDB', port: ':3306', note: 'internal, hardened' },
+  { name: 'Volume', port: 'disk', note: 'survives rebuilds' },
+];
+const highlights = inception.decisions.slice(0, 4);
+---
+<section class="card" id="devops" aria-labelledby="devops-title">
+  <div class="top">
+    <div class="card-head">
+      <span class="tag">DevOps project</span>
+      <h2 id="devops-title">Inception: infrastructure in containers</h2>
+      <p>{inception.oneLiner}</p>
+    </div>
+    <ul class="mini" aria-label="Inception in numbers">
+      {inception.numbers.map((n, i) => (
+        <li class="tile">
+          <b>{n.value}</b>
+          <span>{n.label}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="flow-wrap">
+    <h3 class="sub">One request, end to end</h3>
+    <ol class="flow">
+      {path.map((p, i) => (
+        <li class:list={['hop', { edge: i === 1 }]}>
+          <span class="port">{p.port}</span>
+          <strong>{p.name}</strong>
+          <span class="note">{p.note}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  <ul class="points">
+    {highlights.map((d, i) => (
+      <li>
+        <span class="n">{String(i + 1).padStart(2, '0')}</span>
+        <div>
+          <h3>{d.title}</h3>
+          <p>{d.problem}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  <div class="foot">
+    <a class="btn" href={inception.links.caseStudy}>Read the DevOps case study</a>
+    <a class="btn btn--ghost" href={inception.links.code} target="_blank" rel="noopener">Code on GitHub</a>
+  </div>
+</section>
+
+<style>
+  .top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: center;
+  }
+  .top .card-head {
+    margin-bottom: 0;
+  }
+  .mini {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .tile {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    padding: 20px;
+    border-radius: var(--radius-s);
+    background: var(--surface-2);
+  }
+  .tile b {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    font-size: 2.5rem;
+    line-height: 0.9;
+    color: var(--accent-text);
+  }
+  .tile span {
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+
+  .flow-wrap {
+    margin-top: 36px;
+  }
+  .sub {
+    font-size: 1.35rem;
+    margin-bottom: 14px;
+  }
+  .flow {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .hop {
+    position: relative;
+    display: grid;
+    gap: 4px;
+    padding: 16px 28px 16px 16px;
+    background: var(--surface-2);
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%, 16px 50%);
+  }
+  .hop:first-child {
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%);
+    border-radius: 6px 0 0 6px;
+  }
+  .hop:not(:first-child) {
+    padding-left: 30px;
+  }
+  .hop strong {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.2rem;
+    line-height: 1.1;
+  }
+  .port {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--signal-text);
+  }
+  .note {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .hop.edge {
+    background: var(--green);
+    color: var(--on-block);
+  }
+  .hop.edge .port,
+  .hop.edge .note {
+    color: var(--on-block);
+  }
+
+  .points {
+    list-style: none;
+    padding: 0;
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .points li {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 12px;
+    padding: 20px;
+    border-radius: var(--radius-s);
+    border: 1px solid var(--line);
+  }
+  .points .n {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    font-size: 1.4rem;
+    color: var(--accent-text);
+    line-height: 1.1;
+  }
+  .points h3 {
+    font-size: 1.15rem;
+    margin-bottom: 6px;
+  }
+  .points p {
+    font-size: 15px;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+  .foot {
+    margin-top: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  @media (max-width: 1100px) {
+    .top {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 900px) {
+    .flow {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hop,
+    .hop:first-child {
+      clip-path: none;
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+    .hop:not(:first-child) {
+      padding-left: 16px;
+    }
+    .points {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+.env
+
+# design-tool records, not part of the site
+.hallmark/

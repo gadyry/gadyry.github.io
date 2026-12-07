@@ -1,0 +1,95 @@
+---
+import { profile, services } from '../data/profile';
+---
+<section class="card about" id="about" aria-labelledby="about-title">
+  <div class="text">
+    <span class="tag">About me</span>
+    <h2 id="about-title" class="headline">{profile.headline}</h2>
+    <p class="intro">{profile.intro}</p>
+    <div class="actions">
+      <a class="btn" href={`mailto:${profile.email}`}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        Email me
+      </a>
+      <a class="btn btn--ghost" href="/work/sehaty">Read the Sehaty case</a>
+    </div>
+  </div>
+  <ul class="blocks" aria-label="What I do">
+    {services.map((s) => (
+      <li class={`block block--${s.tone}`}>
+        <h3>{s.title}</h3>
+        <p>{s.text}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(28px, 4vw, 56px);
+    align-items: center;
+  }
+  .text {
+    display: grid;
+    gap: 24px;
+  }
+  .headline {
+    font-size: clamp(2.5rem, 4.6vw, 4.4rem);
+    line-height: 1;
+  }
+  .intro {
+    font-size: 1.125rem;
+    color: var(--ink-2);
+    max-width: 58ch;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 4px;
+  }
+  .blocks {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .block {
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .block h3 {
+    font-size: 1.5rem;
+    line-height: 1.05;
+  }
+  .block p {
+    font-size: 15px;
+    line-height: 1.45;
+    font-weight: 500;
+  }
+  .block--line h3 {
+    color: var(--accent-text);
+  }
+  .block--line p {
+    color: var(--ink-2);
+  }
+  @media (max-width: 1280px) {
+    .about {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 480px) {
+    .blocks {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .block {
+      min-height: 0;
+    }
+  }
+</style>

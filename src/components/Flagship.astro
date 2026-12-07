@@ -1,0 +1,183 @@
+---
+import { sehaty } from '../data/profile';
+import Workspaces from './Workspaces.astro';
+
+const [dashboard, booking] = sehaty.images;
+const star = [
+  { key: 'Situation', text: sehaty.myWork.situation },
+  { key: 'Task', text: sehaty.myWork.task },
+];
+---
+<section class="card" id="sehaty" aria-labelledby="sehaty-title">
+  <div class="top">
+    <div class="card-head">
+      <span class="tag">Software engineering project</span>
+      <h2 id="sehaty-title">Sehaty, a clinic operations platform</h2>
+      <p>{sehaty.oneLiner}</p>
+    </div>
+    <dl class="meta">
+      <div><dt>My role</dt><dd>{sehaty.myRole}</dd></div>
+      <div><dt>Team</dt><dd>Five developers, 1337, 2026</dd></div>
+      <div><dt>Stack</dt><dd>NestJS, React, PostgreSQL, Socket.IO</dd></div>
+    </dl>
+  </div>
+
+  <div class="shots">
+    <figure class="shot shot--main">
+      <img src={booking.src} alt={booking.alt} width={booking.width} height={booking.height} loading="lazy" />
+      <figcaption>Booking: the patient picks a slot and holds it for five minutes</figcaption>
+    </figure>
+    <figure class="shot shot--side">
+      <img src={dashboard.src} alt={dashboard.alt} width={dashboard.width} height={dashboard.height} loading="lazy" />
+      <figcaption>Dashboard: a request waiting for reception review</figcaption>
+    </figure>
+  </div>
+
+  <div class="star">
+    {star.map((s) => (
+      <div class="star-item">
+        <span class="star-key">{s.key}</span>
+        <p>{s.text}</p>
+      </div>
+    ))}
+    <div class="star-item star-item--wide">
+      <span class="star-key">Action</span>
+      <ul>
+        {sehaty.myWork.actions.slice(0, 4).map((a) => <li>{a}</li>)}
+      </ul>
+    </div>
+    <div class="star-item star-item--result">
+      <span class="star-key">Result</span>
+      <p>{sehaty.myWork.result}</p>
+    </div>
+  </div>
+
+  <div class="ws-wrap">
+    <Workspaces />
+  </div>
+
+  <div class="foot">
+    <a class="btn" href={sehaty.links.caseStudy}>Read the full case study</a>
+    <a class="btn btn--ghost" href={sehaty.links.code} target="_blank" rel="noopener">Code on GitHub</a>
+  </div>
+</section>
+
+<style>
+  .top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: end;
+    margin-bottom: 32px;
+  }
+  .top .card-head {
+    margin-bottom: 0;
+  }
+  .meta {
+    display: grid;
+  }
+  .meta div {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 12px;
+    padding-block: 10px;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+  }
+  .meta dt {
+    color: var(--muted);
+  }
+  .meta dd {
+    font-weight: 600;
+  }
+
+  .shots {
+    display: grid;
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .shot img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    object-position: top left;
+    border-radius: var(--radius-s);
+    border: 1px solid var(--line);
+  }
+  .shot figcaption {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .star {
+    margin-top: 32px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .star-item {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    padding: 24px;
+    border-radius: var(--radius-s);
+    background: var(--surface-2);
+  }
+  .star-item p,
+  .star-item li {
+    color: var(--ink-2);
+  }
+  .star-item--wide {
+    grid-column: 1 / -1;
+  }
+  .star-item ul {
+    padding-left: 20px;
+    display: grid;
+    gap: 8px;
+  }
+  .star-item li::marker {
+    color: var(--accent-text);
+  }
+  .star-key {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .star-item--result {
+    grid-column: 1 / -1;
+  }
+  .star-item--result p {
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.3rem;
+    line-height: 1.35;
+  }
+  .star-item--result .star-key {
+    color: var(--accent-text);
+  }
+
+  .ws-wrap {
+    margin-top: 40px;
+    padding-top: 36px;
+    border-top: 1px solid var(--line);
+  }
+  .foot {
+    margin-top: 36px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  @media (max-width: 900px) {
+    .top,
+    .shots,
+    .star {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .shot img {
+      height: 260px;
+    }
+  }
+</style>

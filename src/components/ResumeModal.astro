@@ -1,0 +1,252 @@
+---
+import { profile } from '../data/profile';
+
+// Each CV: the PDF to download and its pages rendered as images (public/cv/), so the
+// preview works everywhere, including phones that cannot show a PDF inside a page.
+const resumes = [
+  { id: 'fullstack', label: 'Software Engineer', file: profile.cv, pages: ['/cv/fullstack-1.webp'] },
+  { id: 'devops', label: 'DevOps', file: profile.cvDevops, pages: ['/cv/devops-1.webp'] },
+];
+const filename = (path: string) => path.split('/').pop();
+---
+<dialog class="resume" id="resume" aria-labelledby="resume-title">
+  <div class="sheet">
+    <header class="head">
+      <h2 id="resume-title">Resume</h2>
+      <div class="switch" role="tablist" aria-label="Which resume">
+        {resumes.map((r, i) => (
+          <button type="button" role="tab" id={`cv-tab-${r.id}`} aria-controls={`cv-${r.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-cv={r.id}>
+            {r.label}
+          </button>
+        ))}
+      </div>
+      <button type="button" class="close" data-close aria-label="Close the resume">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </header>
+
+    <div class="body">
+      {resumes.map((r, i) => (
+        <div class="pages" role="tabpanel" id={`cv-${r.id}`} aria-labelledby={`cv-tab-${r.id}`} hidden={i !== 0}>
+          {r.pages.map((src, n) => (
+            <img src={src} alt={`${r.label} resume of ${profile.name}, page ${n + 1}`} width="1323" height="1871" loading="lazy" decoding="async" />
+          ))}
+        </div>
+      ))}
+    </div>
+
+    <footer class="foot">
+      <p class="ask">Want a copy? Download the PDF to keep or share it.</p>
+      <div class="actions">
+        {resumes.map((r, i) => (
+          <a class="btn" href={r.file} download={filename(r.file)} data-dl={r.id} hidden={i !== 0}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" /></svg>
+            Download PDF<span class="visually-hidden">, {r.label} CV</span>
+          </a>
+        ))}
+        <button type="button" class="btn btn--ghost" data-close>Not now</button>
+      </div>
+    </footer>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('resume') as HTMLDialogElement | null;
+  if (dialog && typeof dialog.showModal === 'function') {
+    const tabs = Array.from(dialog.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const select = (id: string) => {
+      tabs.forEach((t) => {
+        const on = t.dataset.cv === id;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+      });
+      dialog.querySelectorAll<HTMLElement>('[role="tabpanel"]').forEach((p) => (p.hidden = p.id !== `cv-${id}`));
+      dialog.querySelectorAll<HTMLElement>('[data-dl]').forEach((a) => (a.hidden = a.dataset.dl !== id));
+      dialog.querySelector('.body')?.scrollTo({ top: 0 });
+    };
+
+    // Any link marked data-resume opens the viewer instead of downloading straight away.
+    // Without JavaScript those links still download the PDF.
+    document.querySelectorAll<HTMLAnchorElement>('[data-resume]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        select(link.dataset.resume || 'fullstack');
+        dialog.showModal();
+      });
+    });
+
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t.dataset.cv!));
+      t.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        select(next.dataset.cv!);
+        next.focus();
+      });
+    });
+    dialog.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => dialog.close()));
+    // Click on the dimmed backdrop closes it.
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  }
+</script>
+
+<style>
+  .resume {
+    width: min(100% - 32px, 920px);
+    max-height: calc(100svh - 48px);
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
+    overflow: hidden;
+  }
+  .resume::backdrop {
+    background: color-mix(in srgb, var(--navy) 78%, transparent);
+    backdrop-filter: blur(4px);
+  }
+  .resume[open] {
+    animation: rise 200ms var(--ease);
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  .sheet {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    max-height: calc(100svh - 48px);
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 16px 16px 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .head h2 {
+    font-size: 1.35rem;
+    margin-right: auto;
+  }
+  .switch {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--surface-2);
+  }
+  .switch button {
+    min-height: 36px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-2);
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 160ms var(--ease), color 160ms var(--ease);
+  }
+  .switch button:hover {
+    color: var(--ink);
+  }
+  .switch button[aria-selected='true'] {
+    background: var(--green);
+    color: var(--on-block);
+  }
+  .close {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: background-color 160ms var(--ease), color 160ms var(--ease);
+  }
+  .close:hover {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+  .close svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .body {
+    overflow-y: auto;
+    padding: 24px;
+    background: var(--surface-2);
+    overscroll-behavior: contain;
+  }
+  .pages {
+    display: grid;
+    gap: 16px;
+    justify-items: center;
+  }
+  .pages img {
+    width: min(100%, 720px);
+    border-radius: 4px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding: 16px 24px;
+    border-top: 1px solid var(--line);
+  }
+  .ask {
+    color: var(--ink-2);
+    font-size: 15px;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .actions [hidden] {
+    display: none;
+  }
+  @media (max-width: 640px) {
+    .head {
+      flex-wrap: wrap;
+      padding: 12px 12px 12px 20px;
+    }
+    .switch {
+      order: 3;
+      width: 100%;
+    }
+    .switch button {
+      flex: 1;
+    }
+    .body {
+      padding: 12px;
+    }
+    .foot {
+      padding: 16px 20px;
+    }
+    .actions,
+    .actions .btn {
+      width: 100%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .resume[open] {
+      animation: none;
+    }
+  }
+</style>

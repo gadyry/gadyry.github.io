@@ -1,0 +1,129 @@
+---
+import { profile } from '../data/profile';
+const year = new Date().getFullYear();
+---
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="copy">
+    <span class="label">Let's connect</span>
+    <h2 id="contact-title">Hiring an intern? Let's talk.</h2>
+    <p>Write to me about an internship, a project, or how Sehaty or Inception was built.</p>
+  </div>
+  <div class="reach">
+    <a class="email" href={`mailto:${profile.email}`}>{profile.email}</a>
+    <ul class="links">
+      <li><a href={profile.links.github} target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href={profile.links.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href={profile.cv} download data-resume="fullstack" aria-haspopup="dialog">View resume</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>&copy; {year} {profile.name}. Built with Astro.</p>
+  <p>{profile.location}</p>
+</footer>
+
+<style>
+  .contact {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: end;
+    padding: var(--pad);
+    border-radius: var(--radius);
+    background: var(--green);
+    color: var(--on-block);
+    clip-path: polygon(0 0, calc(100% - 56px) 0, 100% 56px, 100% 100%, 0 100%);
+  }
+  .copy {
+    display: grid;
+    gap: 16px;
+  }
+  .label {
+    justify-self: start;
+    padding: 5px 12px;
+    border-radius: 6px;
+    background: var(--navy);
+    color: var(--green);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  h2 {
+    font-size: clamp(2.4rem, 4.6vw, 4.2rem);
+    line-height: 0.98;
+  }
+  .copy p {
+    max-width: 46ch;
+    font-weight: 500;
+  }
+  .reach {
+    display: grid;
+    gap: 20px;
+  }
+  .email {
+    display: block;
+    padding: 20px 22px;
+    border-radius: var(--radius-s);
+    background: var(--navy);
+    color: var(--green);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.1rem, 2vw, 1.6rem);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: color 160ms var(--ease);
+  }
+  .email:hover {
+    color: var(--cyan);
+  }
+  .links {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 2px solid var(--navy);
+    border-radius: 999px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 160ms var(--ease), color 160ms var(--ease);
+  }
+  .links a:hover {
+    background: var(--navy);
+    color: var(--green);
+  }
+  .contact :focus-visible {
+    outline-color: var(--navy);
+  }
+  /* On the green block, selection flips to navy so it stays visible */
+  .contact ::selection {
+    background: var(--navy);
+    color: var(--green);
+  }
+  .contact .email::selection {
+    background: var(--green);
+    color: var(--navy);
+  }
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 6px 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  @media (max-width: 900px) {
+    .contact {
+      grid-template-columns: minmax(0, 1fr);
+      clip-path: polygon(0 0, calc(100% - 32px) 0, 100% 32px, 100% 100%, 0 100%);
+    }
+  }
+</style>

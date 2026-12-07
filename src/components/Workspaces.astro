@@ -1,0 +1,267 @@
+---
+import { sehaty } from '../data/profile';
+
+// Human labels for the booking states (the enum names live in the Sehaty code).
+const label: Record<string, string> = {
+  DRAFT: 'Draft',
+  SUBMITTED: 'Submitted',
+  IN_REVIEW: 'In review',
+  APPROVED: 'Approved',
+  IN_QUEUE: 'In queue',
+  IN_PROGRESS: 'In consultation',
+  DONE: 'Done',
+  REJECTED: 'Rejected',
+  CANCELLED: 'Cancelled',
+};
+const id = (role: string) => role.toLowerCase();
+---
+<div class="ws" data-switch>
+  <div class="ws-head">
+    <h3>Four workspaces, one booking</h3>
+    <p>Every visit is one booking moving through these steps. Pick a workspace to see which steps it moves.</p>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Workspace">
+    {sehaty.workspaces.map((w, i) => (
+      <button
+        type="button"
+        role="tab"
+        id={`tab-${id(w.role)}`}
+        aria-controls={`panel-${id(w.role)}`}
+        aria-selected={i === 0 ? 'true' : 'false'}
+        tabindex={i === 0 ? 0 : -1}
+      >{w.role}</button>
+    ))}
+  </div>
+
+  {sehaty.workspaces.map((w, i) => (
+    <div class="panel" role="tabpanel" id={`panel-${id(w.role)}`} aria-labelledby={`tab-${id(w.role)}`}>
+      <h4 class="panel-title">{w.role}</h4>
+      <ol class="track" aria-label={`Booking steps, highlighted where ${w.role.toLowerCase()} acts`}>
+        {sehaty.flow.map((s, n) => (
+          <li class:list={['step', { on: w.moves.includes(s) }]}>
+            <span class="n">{String(n + 1).padStart(2, '0')}</span>
+            {label[s]}
+            {w.moves.includes(s) && <span class="visually-hidden"> (moved by {w.role.toLowerCase()})</span>}
+          </li>
+        ))}
+      </ol>
+      <ul class="off" aria-label="Other outcomes">
+        <li class="off-label">Other outcomes</li>
+        {sehaty.flowSide.map((s) => (
+          <li class:list={['side', { on: w.moves.includes(s) }]}>{label[s]}</li>
+        ))}
+      </ul>
+      <div class="detail">
+        <p class="note">{w.note}</p>
+        <ul class="does">
+          {w.items.slice(0, 4).map((it) => <li>{it}</li>)}
+        </ul>
+      </div>
+    </div>
+  ))}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-switch]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+    const show = (i: number, focus = false) => {
+      tabs.forEach((t, j) => {
+        t.setAttribute('aria-selected', String(i === j));
+        t.tabIndex = i === j ? 0 : -1;
+      });
+      panels.forEach((p, j) => (p.hidden = i !== j));
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(i));
+      t.addEventListener('keydown', (e) => {
+        const n = tabs.length;
+        if (e.key === 'ArrowRight') show((i + 1) % n, true);
+        else if (e.key === 'ArrowLeft') show((i - 1 + n) % n, true);
+        else if (e.key === 'Home') show(0, true);
+        else if (e.key === 'End') show(n - 1, true);
+        else return;
+        e.preventDefault();
+      });
+    });
+    root.classList.add('is-ready');
+    show(0);
+  });
+</script>
+
+<style>
+  .ws {
+    display: grid;
+    gap: 22px;
+  }
+  .ws-head {
+    display: grid;
+    gap: 8px;
+  }
+  .ws-head h3 {
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+  }
+  .ws-head p {
+    color: var(--ink-2);
+    max-width: 60ch;
+  }
+  .tabs {
+    display: none;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .is-ready .tabs {
+    display: flex;
+  }
+  .tabs button {
+    min-height: 46px;
+    padding: 0 22px;
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-2);
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease);
+  }
+  .tabs button:hover {
+    border-color: var(--green);
+    color: var(--ink);
+  }
+  .tabs button[aria-selected='true'] {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--on-block);
+  }
+  .panel + .panel {
+    margin-top: 40px;
+  }
+  .is-ready .panel + .panel {
+    margin-top: 0;
+  }
+  .panel-title {
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+  }
+  .is-ready .panel-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .track {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .step {
+    position: relative;
+    display: grid;
+    align-content: space-between;
+    gap: 18px;
+    min-height: 116px;
+    padding: 14px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--muted);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.05rem;
+    line-height: 1.15;
+  }
+  .step:last-child {
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+  }
+  .n {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 12px;
+  }
+  .step.on {
+    background: var(--green);
+    color: var(--on-block);
+  }
+
+  .off {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .off-label {
+    font-size: 14px;
+    color: var(--muted);
+    margin-right: 4px;
+  }
+  .side {
+    padding: 4px 12px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .side.on {
+    background: var(--cyan);
+    color: var(--on-block);
+  }
+
+  .detail {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+  }
+  .note {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.35rem;
+    line-height: 1.3;
+  }
+  .does {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+    color: var(--ink-2);
+  }
+  .does li {
+    position: relative;
+    padding-left: 22px;
+  }
+  .does li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 10px;
+    height: 10px;
+    background: var(--green);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+  @media (max-width: 900px) {
+    .track {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .step {
+      min-height: 0;
+      gap: 6px;
+    }
+    .step:last-child {
+      clip-path: none;
+    }
+    .detail {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
