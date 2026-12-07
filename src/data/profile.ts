@@ -245,7 +245,7 @@ export const skills = [
   { group: 'Backend', items: ['NestJS', 'Node.js', 'REST APIs', 'Prisma ORM', 'Socket.IO', 'JWT / RBAC'] },
   { group: 'Frontend', items: ['React', 'TypeScript', 'Vite', 'Tailwind', 'HTML / CSS', 'i18n & RTL'] },
   { group: 'Data', items: ['PostgreSQL', 'Transactions & locking', 'MariaDB', 'Redis', 'MinIO'] },
-  { group: 'Architecture', items: ['Domain modeling', 'UML (sequence, use case)', 'ER modeling', 'State machines', 'Event-driven design', 'Access control'] },
+  { group: 'Architecture', items: ['Domain modeling', 'UML sequence diagrams', 'UML use case diagrams', 'UML activity diagrams', 'Database diagrams (ER)', 'State machines', 'Event-driven design', 'Access control'] },
   { group: 'DevOps', items: ['Docker', 'Docker Compose', 'Dockerfile', 'NGINX', 'TLS / OpenSSL', 'Docker secrets', 'cAdvisor', 'CI/CD', 'GitHub Actions', 'Make', 'Linux'] },
   { group: 'Languages', items: ['TypeScript', 'JavaScript', 'C', 'C++', 'SQL', 'Bash'] },
 ];
