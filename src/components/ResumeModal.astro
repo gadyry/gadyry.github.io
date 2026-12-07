@@ -5,7 +5,6 @@ import { profile } from '../data/profile';
 // preview works everywhere, including phones that cannot show a PDF inside a page.
 const resumes = [
   { id: 'fullstack', label: 'Software Engineer', file: profile.cv, pages: ['/cv/fullstack-1.webp'] },
-  { id: 'devops', label: 'DevOps', file: profile.cvDevops, pages: ['/cv/devops-1.webp'] },
 ];
 const filename = (path: string) => path.split('/').pop();
 ---
@@ -13,7 +12,7 @@ const filename = (path: string) => path.split('/').pop();
   <div class="sheet">
     <header class="head">
       <h2 id="resume-title">Resume</h2>
-      <div class="switch" role="tablist" aria-label="Which resume">
+      <div class="switch" role="tablist" aria-label="Which resume" hidden={resumes.length < 2}>
         {resumes.map((r, i) => (
           <button type="button" role="tab" id={`cv-tab-${r.id}`} aria-controls={`cv-${r.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-cv={r.id}>
             {r.label}
@@ -132,6 +131,9 @@ const filename = (path: string) => path.split('/').pop();
   .head h2 {
     font-size: 1.35rem;
     margin-right: auto;
+  }
+  .switch[hidden] {
+    display: none;
   }
   .switch {
     display: flex;
