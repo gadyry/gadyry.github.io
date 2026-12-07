@@ -60,6 +60,32 @@ export const services = [
   { title: 'DevOps', text: 'Containers built from scratch, TLS at the edge, secrets out of images, one-command rebuilds.', tone: 'line' },
 ];
 
+// "Summary" — the CV summary: how I go from a problem to a running system.
+// Every proof line points to something real on this site.
+export const summary = {
+  heading: 'From the problem to production',
+  text:
+    "Software engineer with an architect's approach. I start from the problem, not the framework: who uses the system, what they need to get done, and which rules must never break. I turn that into a design that can be reviewed before any code exists, build it end to end, then deliver it with containers and an automated pipeline.",
+  steps: [
+    {
+      title: 'Understand the problem',
+      text: 'I map the people, their workflow and the rules first. On Sehaty, four roles change the same booking, so I started by defining its states and who is allowed to move it.',
+      proof: { label: 'Sehaty: one booking lifecycle shared by 4 workspaces', href: '/work/sehaty' },
+    },
+    {
+      title: 'Design the architecture',
+      text: 'I draw the system before I code it: use case, sequence and activity diagrams, and the database schema. Writes that must succeed together run in one transaction, and access is checked by role and by clinic.',
+      proof: { label: '41 UML sequence diagrams for booking and documents', href: '/work/sehaty' },
+    },
+    {
+      title: 'Deliver and run it',
+      text: 'Each service runs in its own container, behind one HTTPS entry point, with secrets kept out of the images. A pipeline builds and deploys on every push, so a release is a git push, not a manual step.',
+      proof: { label: 'Inception: 8 containers behind NGINX on port 443', href: '/work/inception' },
+      proof2: { label: 'This site: deployed by GitHub Actions', href: 'https://github.com/gadyry/gadyry.github.io/actions' },
+    },
+  ],
+};
+
 // "How I work" — the approach, step by step.
 export const approach = [
   { step: 'Understand', text: 'Map who uses the system and what each person needs to get done.' },

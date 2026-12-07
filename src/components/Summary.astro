@@ -1,0 +1,97 @@
+---
+import { summary } from '../data/profile';
+---
+<section class="card summary" id="summary" aria-labelledby="summary-title">
+  <div class="lead">
+    <span class="tag">Summary</span>
+    <h2 id="summary-title">{summary.heading}</h2>
+    <p class="text">{summary.text}</p>
+  </div>
+  <ol class="steps">
+    {summary.steps.map((s, i) => (
+      <li class:list={['step', { last: i === summary.steps.length - 1 }]}>
+        <span class="num">0{i + 1}</span>
+        <h3>{s.title}</h3>
+        <p>{s.text}</p>
+        <div class="proofs">
+          {[s.proof, (s as any).proof2].filter(Boolean).map((p) => (
+            <a class="proof" href={p.href} target={p.href.startsWith('http') ? '_blank' : undefined} rel={p.href.startsWith('http') ? 'noopener' : undefined}>{p.label}</a>
+          ))}
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .summary {
+    display: grid;
+    gap: 32px;
+  }
+  .lead {
+    display: grid;
+    gap: 16px;
+  }
+  .lead h2 {
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    line-height: 1.05;
+  }
+  .text {
+    font-size: 1.125rem;
+    color: var(--ink-2);
+    max-width: 68ch;
+  }
+  .steps {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .step {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    border-radius: var(--radius-s);
+    background: var(--surface-2);
+    border-top: 4px solid var(--line);
+  }
+  .step:nth-child(1) { border-top-color: var(--green); }
+  .step:nth-child(2) { border-top-color: var(--cyan); }
+  .step.last { border-top-color: var(--ink); }
+  .num {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .step h3 {
+    font-size: 1.4rem;
+    line-height: 1.1;
+  }
+  .step p {
+    color: var(--ink-2);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .proofs {
+    margin-top: auto;
+    display: grid;
+    gap: 8px;
+    padding-top: 8px;
+  }
+  .proof {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent-text);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 160ms var(--ease);
+  }
+  .proof:hover { text-decoration-color: currentColor; }
+  .proof:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 2px; }
+  @media (max-width: 1100px) {
+    .steps { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
