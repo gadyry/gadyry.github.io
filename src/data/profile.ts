@@ -10,10 +10,10 @@ export const profile = {
   role: 'Software Engineer & DevOps',
   headline: 'You have a complex workflow. I design the system that runs it.',
   photo: '/me.webp',
-  status: 'Open to a 6-month internship',
-  sentence: 'Software engineer at 1337, open to a six-month internship.',
+  status: 'Open to full-stack & DevOps internships',
+  sentence: 'Software engineer at 1337, open to a full-stack or DevOps internship.',
   intro:
-    "I'm Abdelhak, a software engineer at 1337. I start from the people and the process, model the data and the rules, then build the whole system: API, database, real-time layer and interface, then ship it in containers behind TLS.",
+    "I'm Abdelhak, a software engineering student at 1337 with a Licence in Mathematics and Computer Science. I'm looking for a full-stack or DevOps internship, where I can design and build systems that real people depend on, then deploy and keep them running.",
   tagline:
     'Software engineer who designs systems end to end: domain modeling, transactional backends with NestJS and PostgreSQL, React interfaces, and Docker deployments.',
   proof: [
@@ -24,7 +24,7 @@ export const profile = {
   ],
   location: 'Agadir, Morocco',
   campus: 'Studying at 1337 Khouribga',
-  availability: 'Open to a 6-month software engineering internship',
+  availability: 'Open to a full-stack or DevOps internship',
   email: 'abdoelgadiri@gmail.com',
   cv: '/Abdelhak_El_Gadyry_CV.pdf',
   cvDevops: '/Abdelhak_El_Gadyry_DevOps_CV.pdf',
@@ -45,7 +45,7 @@ export const where = {
   heading: 'Based in Agadir, Morocco',
   lead: 'I learned by building at 1337, where every project is reviewed by peers, not teachers.',
   rows: [
-    { term: 'Open to', detail: 'A six-month software engineering internship' },
+    { term: 'Open to', detail: 'A full-stack or DevOps internship' },
     { term: 'Studying', detail: '1337 Coding School, UM6P (42 Network), since 2024' },
     { term: 'Degree', detail: 'Licence in Mathematics and Computer Science, Ibn Zohr University, 2024' },
     { term: 'Before that', detail: 'Baccalaureate in Mathematical Sciences A, 2020' },
