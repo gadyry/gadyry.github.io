@@ -2,7 +2,7 @@
 import { profile, education, languages as langList } from '../data/profile';
 import ResumeModal from './ResumeModal.astro';
 
-const stack = ['TypeScript', 'NestJS', 'React', 'PostgreSQL', 'Prisma', 'Socket.IO', 'Docker', 'NGINX', 'Redis', 'MinIO', 'C', 'C++', 'Linux', 'Git'];
+const stack = ['TypeScript', 'NestJS', 'React', 'PostgreSQL', 'Prisma', 'Socket.IO', 'Docker', 'NGINX', 'GitHub Actions', 'Redis', 'MinIO', 'C', 'C++', 'Linux', 'Git', 'UML'];
 const handle = (url: string) => url.replace(/\/$/, '').split('/').pop();
 const languages = langList.map((l) => l.replace(' — ', ', '));
 ---

@@ -83,7 +83,7 @@ export const sehaty = {
   solution:
     'We designed one system around a single booking lifecycle. Each role gets its own workspace on top of the same data, the same rules and the same real-time events, so a decision made in one workspace appears immediately in the others.',
   team: 'A team of five at 1337 (ft_transcendence, 2026).',
-  myRole: 'Booking & documents owner',
+  myRole: 'Patient workspace owner, reception review co-builder',
   scale: [
     { value: '4', label: 'role-based workspaces' },
     { value: '24', label: 'Prisma models' },
@@ -96,6 +96,8 @@ export const sehaty = {
     {
       role: 'Patient',
       moves: ['DRAFT', 'SUBMITTED', 'CANCELLED'],
+      team: 'ael-gady (me), sojammal, obouftou, yaboukir',
+      mine: 'I own it: dashboard, drafts, submission, appointments and documents, plus Find Care with sojammal',
       note: 'Creates the booking, holds a slot, attaches documents and submits it.',
       items: [
         'Search doctors and machines with filters, sorting and pagination',
@@ -108,6 +110,8 @@ export const sehaty = {
     {
       role: 'Reception',
       moves: ['IN_REVIEW', 'APPROVED', 'REJECTED', 'IN_QUEUE'],
+      team: 'obouftou, ael-gady (me)',
+      mine: 'I co-built the review flow: replaced documents return to reception, and rejection reasons reach the patient',
       note: 'Reviews the request and its documents, decides, then checks the patient in.',
       items: [
         'Review inbox: preview documents, approve, reject or request a correction',
@@ -119,6 +123,8 @@ export const sehaty = {
     {
       role: 'Doctor',
       moves: ['IN_PROGRESS', 'DONE'],
+      team: 'yaboukir, obouftou',
+      mine: 'Built by teammates; the bookings I submit are what fills its queue',
       note: 'Calls the patient from the queue, runs the consultation and publishes the summary.',
       items: [
         'Schedule and live queue of assigned visits',
@@ -130,6 +136,8 @@ export const sehaty = {
     {
       role: 'Admin',
       moves: [],
+      team: 'sojammal, adechaji, yaboukir',
+      mine: 'Built by teammates; its analytics are fed by the booking events from my flows',
       note: 'Moves no booking. Decides what can be booked: schedules, slots, staff and permissions.',
       items: [
         'Clinic settings, staff membership and resources',
@@ -181,7 +189,7 @@ export const sehaty = {
   myWork: {
     situation:
       'Booking and documents are the core of the product: every other workspace depends on what the patient submits.',
-    task: 'I owned the patient side of that core, from the database writes to the interface, and its integration with reception.',
+    task: 'I owned the patient workspace end to end, from the database writes to the interface, and built its review loop with the reception workspace.',
     actions: [
       'Built the booking submission so the booking and the slot change in one transaction: a failed submission can never commit only the slot.',
       'Added per-service document requirements and the correction loop: a replaced document goes back to reception review without restarting the booking.',
@@ -189,6 +197,8 @@ export const sehaty = {
       'Persisted and displayed rejection reasons, so patients know why a request was refused.',
       'Enforced patient booking permissions and wrote tests covering booking and document access after a permission is revoked.',
       'Translated the patient workspace into English, French and Arabic (RTL).',
+      'Documented the booking and document flows in 41 UML sequence diagrams, from authentication to slot holds, uploads and review.',
+      'Contributed to 9 of the 15 official modules: frameworks, real-time, ORM, notifications, search, file uploads, three languages, permissions and analytics.',
     ],
     result:
       'The patient booking flow and the document review loop work end to end with reception, in three languages, as part of a 15-module ft_transcendence submission.',
@@ -235,8 +245,8 @@ export const skills = [
   { group: 'Backend', items: ['NestJS', 'Node.js', 'REST APIs', 'Prisma ORM', 'Socket.IO', 'JWT / RBAC'] },
   { group: 'Frontend', items: ['React', 'TypeScript', 'Vite', 'Tailwind', 'HTML / CSS', 'i18n & RTL'] },
   { group: 'Data', items: ['PostgreSQL', 'Transactions & locking', 'MariaDB', 'Redis', 'MinIO'] },
-  { group: 'Architecture', items: ['Domain modeling', 'State machines', 'Event-driven design', 'Access control'] },
-  { group: 'DevOps', items: ['Docker', 'Docker Compose', 'Dockerfile', 'NGINX', 'TLS / OpenSSL', 'Docker secrets', 'cAdvisor', 'GitHub Actions', 'Make', 'Linux'] },
+  { group: 'Architecture', items: ['Domain modeling', 'UML (sequence, use case)', 'ER modeling', 'State machines', 'Event-driven design', 'Access control'] },
+  { group: 'DevOps', items: ['Docker', 'Docker Compose', 'Dockerfile', 'NGINX', 'TLS / OpenSSL', 'Docker secrets', 'cAdvisor', 'CI/CD', 'GitHub Actions', 'Make', 'Linux'] },
   { group: 'Languages', items: ['TypeScript', 'JavaScript', 'C', 'C++', 'SQL', 'Bash'] },
 ];
 

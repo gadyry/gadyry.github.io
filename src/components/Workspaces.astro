@@ -58,6 +58,11 @@ const id = (role: string) => role.toLowerCase();
           {w.items.slice(0, 4).map((it) => <li>{it}</li>)}
         </ul>
       </div>
+      <div class:list={['credit', { own: w.team.includes('(me)') }]}>
+        <span class="credit-tag">{w.team.includes('(me)') ? 'My part' : 'Team'}</span>
+        <p>{w.mine}</p>
+        <p class="built">Built by {w.team}</p>
+      </div>
     </div>
   ))}
 </div>
@@ -248,6 +253,38 @@ const id = (role: string) => role.toLowerCase();
     height: 10px;
     background: var(--green);
     clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+  .credit {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 4px 12px;
+    align-items: baseline;
+    padding: 16px 20px;
+    border-radius: var(--radius-s);
+    background: var(--surface-2);
+  }
+  .credit-tag {
+    grid-row: span 2;
+    padding: 2px 10px;
+    border-radius: 6px;
+    background: var(--line);
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .credit.own .credit-tag {
+    background: var(--green);
+    color: var(--on-block);
+  }
+  .credit p {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .credit .built {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--muted);
   }
   @media (max-width: 900px) {
     .track {
