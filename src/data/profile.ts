@@ -27,7 +27,7 @@ export const profile = {
   availability: 'Open to a full-stack or DevOps internship',
   email: 'abdoelgadiri@gmail.com',
   cv: '/Abdelhak_El_Gadyry_CV.pdf',
-  cvDevops: '/Abdelhak_El_Gadyry_DevOps_CV.pdf',
+  cvFr: '/Abdelhak_El_Gadyry_CV_FR.pdf',
   links: {
     github: 'https://github.com/gadyry',
     linkedin: 'https://www.linkedin.com/in/abdelhak-elgadyry-5547b1224',

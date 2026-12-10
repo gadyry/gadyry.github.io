@@ -4,7 +4,8 @@ import { profile } from '../data/profile';
 // Each CV: the PDF to download and its pages rendered as images (public/cv/), so the
 // preview works everywhere, including phones that cannot show a PDF inside a page.
 const resumes = [
-  { id: 'fullstack', label: 'Full-stack & DevOps', file: profile.cv, pages: ['/cv/fullstack-1.webp'] },
+  { id: 'fullstack', label: 'English', lang: 'en', file: profile.cv, pages: ['/cv/fullstack-1.webp'] },
+  { id: 'fr', label: 'Français', lang: 'fr', file: profile.cvFr, pages: ['/cv/fr-1.webp'] },
 ];
 const filename = (path: string) => path.split('/').pop();
 ---
@@ -12,9 +13,9 @@ const filename = (path: string) => path.split('/').pop();
   <div class="sheet">
     <header class="head">
       <h2 id="resume-title">Resume</h2>
-      <div class="switch" role="tablist" aria-label="Which resume" hidden={resumes.length < 2}>
+      <div class="switch" role="tablist" aria-label="Resume language" hidden={resumes.length < 2}>
         {resumes.map((r, i) => (
-          <button type="button" role="tab" id={`cv-tab-${r.id}`} aria-controls={`cv-${r.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-cv={r.id}>
+          <button type="button" role="tab" id={`cv-tab-${r.id}`} aria-controls={`cv-${r.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-cv={r.id} lang={r.lang}>
             {r.label}
           </button>
         ))}
@@ -28,7 +29,7 @@ const filename = (path: string) => path.split('/').pop();
       {resumes.map((r, i) => (
         <div class="pages" role="tabpanel" id={`cv-${r.id}`} aria-labelledby={`cv-tab-${r.id}`} hidden={i !== 0}>
           {r.pages.map((src, n) => (
-            <img src={src} alt={`${r.label} resume of ${profile.name}, page ${n + 1}`} width="1323" height="1871" loading="lazy" decoding="async" />
+            <img src={src} alt={r.lang === 'fr' ? `CV de ${profile.name} en français, page ${n + 1}` : `Resume of ${profile.name} in English, page ${n + 1}`} width="1323" height="1871" loading="lazy" decoding="async" />
           ))}
         </div>
       ))}
@@ -195,6 +196,9 @@ const filename = (path: string) => path.split('/').pop();
     display: grid;
     gap: 16px;
     justify-items: center;
+  }
+  .pages[hidden] {
+    display: none;
   }
   .pages img {
     width: min(100%, 720px);
