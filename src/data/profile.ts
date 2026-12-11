@@ -123,6 +123,7 @@ export const sehaty = {
       role: 'Patient',
       moves: ['DRAFT', 'SUBMITTED', 'CANCELLED'],
       team: 'ael-gady (me), sojammal, obouftou, yaboukir',
+      own: true,
       mine: 'I own it: dashboard, drafts, submission, appointments and documents, plus Find Care with sojammal',
       note: 'Creates the booking, holds a slot, attaches documents and submits it.',
       items: [
@@ -137,6 +138,7 @@ export const sehaty = {
       role: 'Reception',
       moves: ['IN_REVIEW', 'APPROVED', 'REJECTED', 'IN_QUEUE'],
       team: 'obouftou, ael-gady (me)',
+      own: true,
       mine: 'I co-built the review flow: replaced documents return to reception, and rejection reasons reach the patient',
       note: 'Reviews the request and its documents, decides, then checks the patient in.',
       items: [
@@ -150,6 +152,7 @@ export const sehaty = {
       role: 'Doctor',
       moves: ['IN_PROGRESS', 'DONE'],
       team: 'yaboukir, obouftou',
+      own: false,
       mine: 'Built by teammates; the bookings I submit are what fills its queue',
       note: 'Calls the patient from the queue, runs the consultation and publishes the summary.',
       items: [
@@ -163,6 +166,7 @@ export const sehaty = {
       role: 'Admin',
       moves: [],
       team: 'sojammal, adechaji, yaboukir',
+      own: false,
       mine: 'Built by teammates; its analytics are fed by the booking events from my flows',
       note: 'Moves no booking. Decides what can be booked: schedules, slots, staff and permissions.',
       items: [
@@ -173,6 +177,18 @@ export const sehaty = {
       ],
     },
   ],
+  layers: [
+    { name: 'Client', parts: ['Patient', 'Reception', 'Doctor', 'Admin'], note: 'One React app, four workspaces chosen by role' },
+    { name: 'Edge', parts: ['NGINX'], note: 'TLS termination, the only public entry, HTTPS and WSS' },
+    {
+      name: 'API',
+      parts: ['Auth and RBAC', 'Clinics, schedules, slots', 'Booking and documents', 'Reception, queue, chat', 'Doctor', 'Notifications, analytics'],
+      mine: 'Booking and documents',
+      note: 'NestJS modules behind JwtAuthGuard, RolesGuard and PermissionsGuard',
+    },
+    { name: 'Events', parts: ['EventEmitter2', 'Socket.IO gateway'], note: 'Domain events, emitted after commit, pushed to the right rooms' },
+    { name: 'Data', parts: ['PostgreSQL 16', 'MinIO'], note: 'Prisma with row locks; private buckets with signed URLs' },
+  ] as { name: string; parts: string[]; mine?: string; note: string }[],
   flow: ['DRAFT', 'SUBMITTED', 'IN_REVIEW', 'APPROVED', 'IN_QUEUE', 'IN_PROGRESS', 'DONE'],
   flowSide: ['REJECTED', 'CANCELLED'],
   decisions: [

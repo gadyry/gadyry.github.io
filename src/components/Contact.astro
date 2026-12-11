@@ -1,19 +1,22 @@
 ---
-import { profile } from '../data/profile';
+import { getLang, content, t as tr } from '../i18n';
+const lang = getLang(Astro.url);
+const t = tr(lang);
+const { profile } = content(lang);
 const year = new Date().getFullYear();
 ---
 <section class="contact" id="contact" aria-labelledby="contact-title">
   <div class="copy">
-    <span class="label">Let's connect</span>
-    <h2 id="contact-title">Hiring an intern? Let's talk.</h2>
-    <p>Write to me about an internship, a project, or how Sehaty or Inception was built.</p>
+    <span class="label">{t.contact.label}</span>
+    <h2 id="contact-title">{t.contact.title}</h2>
+    <p>{t.contact.text}</p>
   </div>
   <div class="reach">
     <a class="email" href={`mailto:${profile.email}`}>{profile.email}</a>
     <ul class="links">
       <li><a href={profile.links.github} target="_blank" rel="noopener">GitHub</a></li>
       <li><a href={profile.links.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href={profile.cv} download data-resume="fullstack" aria-haspopup="dialog">View resume</a></li>
+      <li><a href={lang === 'fr' ? profile.cvFr : profile.cv} download data-resume={lang === 'fr' ? 'fr' : 'fullstack'} aria-haspopup="dialog">{t.contact.resume}</a></li>
     </ul>
   </div>
 </section>

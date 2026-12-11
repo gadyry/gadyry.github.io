@@ -7,23 +7,10 @@ interface Props {
   label?: string;
   caption?: string;
 }
-const sehatyLayers: Layer[] = [
-  { name: 'Client', parts: ['Patient', 'Reception', 'Doctor', 'Admin'], note: 'One React app, four workspaces chosen by role' },
-  { name: 'Edge', parts: ['NGINX'], note: 'TLS termination, the only public entry, HTTPS and WSS' },
-  {
-    name: 'API',
-    parts: ['Auth and RBAC', 'Clinics, schedules, slots', 'Booking and documents', 'Reception, queue, chat', 'Doctor', 'Notifications, analytics'],
-    mine: 'Booking and documents',
-    note: 'NestJS modules behind JwtAuthGuard, RolesGuard and PermissionsGuard',
-  },
-  { name: 'Events', parts: ['EventEmitter2', 'Socket.IO gateway'], note: 'Domain events, emitted after commit, pushed to the right rooms' },
-  { name: 'Data', parts: ['PostgreSQL 16', 'MinIO'], note: 'Prisma with row locks; private buckets with signed URLs' },
-];
-const {
-  layers = sehatyLayers,
-  label = 'Sehaty architecture, from the browser down to the data stores',
-  caption = 'Requests travel top to bottom. In green: the module I owned.',
-} = Astro.props;
+import { getLang, content, t as tr } from '../i18n';
+const lang = getLang(Astro.url);
+const t = tr(lang);
+const { layers = content(lang).sehaty.layers, label = t.arch.label, caption = t.arch.caption } = Astro.props;
 const split = (p: string) => {
   const i = p.lastIndexOf(' :');
   return i > 0 ? { text: p.slice(0, i), port: p.slice(i + 1) } : { text: p, port: '' };

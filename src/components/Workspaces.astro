@@ -1,27 +1,20 @@
 ---
-import { sehaty } from '../data/profile';
-
-// Human labels for the booking states (the enum names live in the Sehaty code).
-const label: Record<string, string> = {
-  DRAFT: 'Draft',
-  SUBMITTED: 'Submitted',
-  IN_REVIEW: 'In review',
-  APPROVED: 'Approved',
-  IN_QUEUE: 'In queue',
-  IN_PROGRESS: 'In consultation',
-  DONE: 'Done',
-  REJECTED: 'Rejected',
-  CANCELLED: 'Cancelled',
-};
-const id = (role: string) => role.toLowerCase();
+import { getLang, content, t as tr } from '../i18n';
+const lang = getLang(Astro.url);
+const t = tr(lang);
+const { sehaty } = content(lang);
+const label = t.ws.states;
+// Tab ids follow the English role names, so they stay the same in both languages.
+const ids = ['patient', 'reception', 'doctor', 'admin'];
+const id = (role: string) => ids[sehaty.workspaces.findIndex((w) => w.role === role)];
 ---
 <div class="ws" data-switch>
   <div class="ws-head">
-    <h3>Four workspaces, one booking</h3>
-    <p>Every visit is one booking moving through these steps. Pick a workspace to see which steps it moves.</p>
+    <h3>{t.ws.title}</h3>
+    <p>{t.ws.text}</p>
   </div>
 
-  <div class="tabs" role="tablist" aria-label="Workspace">
+  <div class="tabs" role="tablist" aria-label={t.ws.label}>
     {sehaty.workspaces.map((w, i) => (
       <button
         type="button"
@@ -37,17 +30,17 @@ const id = (role: string) => role.toLowerCase();
   {sehaty.workspaces.map((w, i) => (
     <div class="panel" role="tabpanel" id={`panel-${id(w.role)}`} aria-labelledby={`tab-${id(w.role)}`}>
       <h4 class="panel-title">{w.role}</h4>
-      <ol class="track" aria-label={`Booking steps, highlighted where ${w.role.toLowerCase()} acts`}>
+      <ol class="track" aria-label={t.ws.steps(w.role.toLowerCase())}>
         {sehaty.flow.map((s, n) => (
           <li class:list={['step', { on: w.moves.includes(s) }]}>
             <span class="n">{String(n + 1).padStart(2, '0')}</span>
             {label[s]}
-            {w.moves.includes(s) && <span class="visually-hidden"> (moved by {w.role.toLowerCase()})</span>}
+            {w.moves.includes(s) && <span class="visually-hidden">{t.ws.movedBy(w.role.toLowerCase())}</span>}
           </li>
         ))}
       </ol>
-      <ul class="off" aria-label="Other outcomes">
-        <li class="off-label">Other outcomes</li>
+      <ul class="off" aria-label={t.ws.other}>
+        <li class="off-label">{t.ws.other}</li>
         {sehaty.flowSide.map((s) => (
           <li class:list={['side', { on: w.moves.includes(s) }]}>{label[s]}</li>
         ))}
@@ -58,10 +51,10 @@ const id = (role: string) => role.toLowerCase();
           {w.items.slice(0, 4).map((it) => <li>{it}</li>)}
         </ul>
       </div>
-      <div class:list={['credit', { own: w.team.includes('(me)') }]}>
-        <span class="credit-tag">{w.team.includes('(me)') ? 'My part' : 'Team'}</span>
+      <div class:list={['credit', { own: w.own }]}>
+        <span class="credit-tag">{w.own ? t.ws.mine : t.ws.team}</span>
         <p>{w.mine}</p>
-        <p class="built">Built by {w.team}</p>
+        <p class="built">{t.ws.builtBy} {w.team}</p>
       </div>
     </div>
   ))}

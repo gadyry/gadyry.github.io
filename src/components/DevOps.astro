@@ -1,24 +1,20 @@
 ---
-import { inception } from '../data/profile';
-
+import { getLang, content, t as tr } from '../i18n';
+const lang = getLang(Astro.url);
+const t = tr(lang);
+const { inception } = content(lang);
 // The path one HTTPS request takes through the stack.
-const path = [
-  { name: 'Browser', port: 'HTTPS', note: 'the only way in' },
-  { name: 'NGINX', port: ':443', note: 'TLS 1.2 / 1.3' },
-  { name: 'PHP-FPM', port: ':9000', note: 'FastCGI, internal' },
-  { name: 'MariaDB', port: ':3306', note: 'internal, hardened' },
-  { name: 'Volume', port: 'disk', note: 'survives rebuilds' },
-];
+const path = t.devops.path;
 const highlights = inception.decisions.slice(0, 4);
 ---
 <section class="card" id="devops" aria-labelledby="devops-title">
   <div class="top">
     <div class="card-head">
-      <span class="tag">DevOps project</span>
-      <h2 id="devops-title">Inception: infrastructure in containers</h2>
+      <span class="tag">{t.devops.tag}</span>
+      <h2 id="devops-title">{t.devops.title}</h2>
       <p>{inception.oneLiner}</p>
     </div>
-    <ul class="mini" aria-label="Inception in numbers">
+    <ul class="mini" aria-label={t.devops.numbers}>
       {inception.numbers.map((n, i) => (
         <li class="tile">
           <b>{n.value}</b>
@@ -29,7 +25,7 @@ const highlights = inception.decisions.slice(0, 4);
   </div>
 
   <div class="flow-wrap">
-    <h3 class="sub">One request, end to end</h3>
+    <h3 class="sub">{t.devops.flow}</h3>
     <ol class="flow">
       {path.map((p, i) => (
         <li class:list={['hop', { edge: i === 1 }]}>
@@ -54,8 +50,8 @@ const highlights = inception.decisions.slice(0, 4);
   </ul>
 
   <div class="foot">
-    <a class="btn" href={inception.links.caseStudy}>Read the DevOps case study</a>
-    <a class="btn btn--ghost" href={inception.links.code} target="_blank" rel="noopener">Code on GitHub</a>
+    <a class="btn" href={inception.links.caseStudy}>{t.devops.readCase}</a>
+    <a class="btn btn--ghost" href={inception.links.code} target="_blank" rel="noopener">{t.devops.code}</a>
   </div>
 </section>
 

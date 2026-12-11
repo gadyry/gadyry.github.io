@@ -1,5 +1,8 @@
 ---
-import { profile } from '../data/profile';
+import { getLang, content, t as tr } from '../i18n';
+const lang = getLang(Astro.url);
+const t = tr(lang);
+const { profile } = content(lang);
 
 // Each CV: the PDF to download and its pages rendered as images (public/cv/), so the
 // preview works everywhere, including phones that cannot show a PDF inside a page.
@@ -12,22 +15,22 @@ const filename = (path: string) => path.split('/').pop();
 <dialog class="resume" id="resume" aria-labelledby="resume-title">
   <div class="sheet">
     <header class="head">
-      <h2 id="resume-title">Resume</h2>
-      <div class="switch" role="tablist" aria-label="Resume language" hidden={resumes.length < 2}>
+      <h2 id="resume-title">{t.resume.title}</h2>
+      <div class="switch" role="tablist" aria-label={t.resume.language} hidden={resumes.length < 2}>
         {resumes.map((r, i) => (
-          <button type="button" role="tab" id={`cv-tab-${r.id}`} aria-controls={`cv-${r.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-cv={r.id} lang={r.lang}>
+          <button type="button" role="tab" id={`cv-tab-${r.id}`} aria-controls={`cv-${r.id}`} aria-selected={r.lang === lang ? 'true' : 'false'} tabindex={r.lang === lang ? 0 : -1} data-cv={r.id} lang={r.lang}>
             {r.label}
           </button>
         ))}
       </div>
-      <button type="button" class="close" data-close aria-label="Close the resume">
+      <button type="button" class="close" data-close aria-label={t.resume.close}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
       </button>
     </header>
 
     <div class="body">
       {resumes.map((r, i) => (
-        <div class="pages" role="tabpanel" id={`cv-${r.id}`} aria-labelledby={`cv-tab-${r.id}`} hidden={i !== 0}>
+        <div class="pages" role="tabpanel" id={`cv-${r.id}`} aria-labelledby={`cv-tab-${r.id}`} hidden={r.lang !== lang}>
           {r.pages.map((src, n) => (
             <img src={src} alt={r.lang === 'fr' ? `CV de ${profile.name} en français, page ${n + 1}` : `Resume of ${profile.name} in English, page ${n + 1}`} width="1323" height="1871" loading="lazy" decoding="async" />
           ))}
@@ -36,15 +39,15 @@ const filename = (path: string) => path.split('/').pop();
     </div>
 
     <footer class="foot">
-      <p class="ask">Want a copy? Download the PDF to keep or share it.</p>
+      <p class="ask">{t.resume.ask}</p>
       <div class="actions">
         {resumes.map((r, i) => (
-          <a class="btn" href={r.file} download={filename(r.file)} data-dl={r.id} hidden={i !== 0}>
+          <a class="btn" href={r.file} download={filename(r.file)} data-dl={r.id} hidden={r.lang !== lang}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" /></svg>
-            Download PDF<span class="visually-hidden">, {r.label} CV</span>
+            {t.resume.download}<span class="visually-hidden">, {r.label}</span>
           </a>
         ))}
-        <button type="button" class="btn btn--ghost" data-close>Not now</button>
+        <button type="button" class="btn btn--ghost" data-close>{t.resume.later}</button>
       </div>
     </footer>
   </div>

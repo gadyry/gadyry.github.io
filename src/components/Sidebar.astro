@@ -1,30 +1,34 @@
 ---
-import { profile, education, languages as langList } from '../data/profile';
+import { getLang, content, t as tr } from '../i18n';
+const lang = getLang(Astro.url);
+const t = tr(lang);
+const { profile, education, languages: langList } = content(lang);
+const cvHref = lang === 'fr' ? profile.cvFr : profile.cv;
 import ResumeModal from './ResumeModal.astro';
 
 const stack = ['TypeScript', 'NestJS', 'React', 'PostgreSQL', 'Prisma', 'Socket.IO', 'Docker', 'NGINX', 'GitHub Actions', 'Redis', 'MinIO', 'C', 'C++', 'Linux', 'Git', 'UML'];
 const handle = (url: string) => url.replace(/\/$/, '').split('/').pop();
 const languages = langList.map((l) => l.replace(' — ', ', '));
 ---
-<aside class="side" aria-label="Profile">
+<aside class="side" aria-label={t.side.profile}>
   <div class="side-part side-top">
     <section class="card profile">
       <div class="photo">
-        <img src={profile.photo} alt={`Portrait of ${profile.name}`} width="640" height="640" fetchpriority="high" />
+        <img src={profile.photo} alt={`${t.side.portrait} ${profile.name}`} width="640" height="640" fetchpriority="high" />
       </div>
       <h1 class="name">{profile.name}</h1>
       <p class="role">&lt; {profile.role} /&gt;</p>
       <p class="status"><span class="pulse" aria-hidden="true"></span>{profile.status}</p>
-      <a class="btn cv" href={profile.cv} download data-resume="fullstack" aria-haspopup="dialog">
+      <a class="btn cv" href={cvHref} download data-resume={lang === 'fr' ? 'fr' : 'fullstack'} aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
-        View resume
+        {t.side.viewResume}
       </a>
     </section>
 
-    <section class="card card--tight info" aria-label="Contact details">
+    <section class="card card--tight info" aria-label={t.side.details}>
       <dl>
         <div>
-          <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Based in</dt>
+          <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>{t.side.basedIn}</dt>
           <dd>{profile.location}<span class="campus">{profile.campus}</span></dd>
         </div>
         <div>
@@ -45,18 +49,18 @@ const languages = langList.map((l) => l.replace(' — ', ', '));
 
   <div class="side-part side-more">
     <section class="card card--tight" aria-labelledby="stack-title">
-      <h2 class="side-title" id="stack-title">Tech stack</h2>
+      <h2 class="side-title" id="stack-title">{t.side.stack}</h2>
       <ul class="chips">
         {stack.map((s) => <li>{s}</li>)}
       </ul>
     </section>
 
     <section class="card card--tight" aria-labelledby="edu-title">
-      <h2 class="side-title" id="edu-title">Education</h2>
+      <h2 class="side-title" id="edu-title">{t.side.education}</h2>
       <ol class="timeline">
         {education.map((e) => (
           <li>
-            <span class="period">{e.period.replace(' — ', ' to ')}</span>
+            <span class="period">{e.period.replace(' — ', ` ${t.side.to} `)}</span>
             <strong>{e.degree}</strong>
             <span class="school">{e.school.replace(' — ', ', ')}</span>
           </li>
@@ -65,7 +69,7 @@ const languages = langList.map((l) => l.replace(' — ', ', '));
     </section>
 
     <section class="card card--tight" aria-labelledby="lang-title">
-      <h2 class="side-title" id="lang-title">Languages</h2>
+      <h2 class="side-title" id="lang-title">{t.side.languages}</h2>
       <ul class="langs">
         {languages.map((l) => <li>{l}</li>)}
       </ul>

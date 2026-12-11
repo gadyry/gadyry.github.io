@@ -1,20 +1,23 @@
 ---
-import { profile, services } from '../data/profile';
+import { getLang, content, t as tr, localize } from '../i18n';
+const lang = getLang(Astro.url);
+const t = tr(lang);
+const { profile, services } = content(lang);
 ---
 <section class="card about" id="about" aria-labelledby="about-title">
   <div class="text">
-    <span class="tag">About me</span>
+    <span class="tag">{t.about.tag}</span>
     <h2 id="about-title" class="headline">{profile.headline}</h2>
     <p class="intro">{profile.intro}</p>
     <div class="actions">
       <a class="btn" href={`mailto:${profile.email}`}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-        Email me
+        {t.about.email}
       </a>
-      <a class="btn btn--ghost" href="/work/sehaty">Read the Sehaty case</a>
+      <a class="btn btn--ghost" href={localize(lang, '/work/sehaty')}>{t.about.readSehaty}</a>
     </div>
   </div>
-  <ul class="blocks" aria-label="What I do">
+  <ul class="blocks" aria-label={t.about.whatIDo}>
     {services.map((s) => (
       <li class={`block block--${s.tone}`}>
         <h3>{s.title}</h3>

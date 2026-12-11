@@ -1,9 +1,12 @@
 ---
-import { summary } from '../data/profile';
+import { getLang, content, t as tr, localize } from '../i18n';
+const lang = getLang(Astro.url);
+const t = tr(lang);
+const { summary } = content(lang);
 ---
 <section class="card summary" id="summary" aria-labelledby="summary-title">
   <div class="lead">
-    <span class="tag">Summary</span>
+    <span class="tag">{t.summary.tag}</span>
     <h2 id="summary-title">{summary.heading}</h2>
     <p class="text">{summary.text}</p>
   </div>

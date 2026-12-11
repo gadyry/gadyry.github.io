@@ -1,15 +1,18 @@
 ---
-import { projects as all, profile } from '../data/profile';
+import { getLang, content, t as tr } from '../i18n';
+const lang = getLang(Astro.url);
+const t = tr(lang);
+const { projects: all, profile } = content(lang);
 // Projects with their own case card on the home page are not repeated here.
 const projects = all.filter((p) => !('caseStudy' in p && p.caseStudy));
 ---
 <section class="card" id="projects" aria-labelledby="projects-title">
   <div class="head">
     <div class="card-head">
-      <span class="tag">More projects</span>
-      <h2 id="projects-title">Shells, sockets and servers, close to the system</h2>
+      <span class="tag">{t.projects.tag}</span>
+      <h2 id="projects-title">{t.projects.title}</h2>
     </div>
-    <a class="btn btn--ghost" href={profile.links.github} target="_blank" rel="noopener">View all on GitHub</a>
+    <a class="btn btn--ghost" href={profile.links.github} target="_blank" rel="noopener">{t.projects.all}</a>
   </div>
   <ul class="grid">
     {projects.map((p, i) => (
@@ -26,8 +29,8 @@ const projects = all.filter((p) => !('caseStudy' in p && p.caseStudy));
         </ul>
         <div class="pfoot">
           {p.link
-            ? <a class="link" href={p.link} target="_blank" rel="noopener">View source</a>
-            : <span class="private">Private repository</span>}
+            ? <a class="link" href={p.link} target="_blank" rel="noopener">{t.projects.source}</a>
+            : <span class="private">{t.projects.private}</span>}
         </div>
       </li>
     ))}

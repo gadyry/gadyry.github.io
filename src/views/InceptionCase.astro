@@ -1,0 +1,586 @@
+---
+import Base from '../layouts/Base.astro';
+import Sidebar from '../components/Sidebar.astro';
+import TopBar from '../components/TopBar.astro';
+import Architecture from '../components/Architecture.astro';
+import Contact from '../components/Contact.astro';
+import { getLang, content, localize } from '../i18n';
+
+const lang = getLang(Astro.url);
+const { inception, profile } = content(lang);
+
+// Excerpts from github.com/gadyry/Ince-ption, shortened where marked.
+const excerpts = [
+  {
+    file: { en: 'srcs/requirements/nginx/conf/engineX.conf', fr: 'srcs/requirements/nginx/conf/engineX.conf' },
+    title: { en: 'TLS at the edge, FastCGI behind it', fr: 'TLS en entrée, FastCGI derrière' },
+    text: {
+      en: 'NGINX is the only service published to the host. It accepts TLS 1.2 and 1.3 only, and hands PHP to the WordPress container over FastCGI on the private network.',
+      fr: "NGINX est le seul service publié sur l'hôte. Il n'accepte que TLS 1.2 et 1.3, et transmet le PHP au conteneur WordPress en FastCGI sur le réseau privé.",
+    },
+    code: `server {
+    listen 443 ssl;
+    server_name ael-gady.42.fr;
+    ssl_certificate     /etc/nginx/ssl/nginx.crt;
+    ssl_certificate_key /etc/nginx/ssl/nginx.key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    root /var/www/html;
+
+    location ~ \\.php$ {
+        fastcgi_pass wordpress:9000;
+        fastcgi_param SCRIPT_FILENAME
+            /var/www/html$fastcgi_script_name;
+        include fastcgi_params;
+    }
+}`,
+  },
+  {
+    file: { en: 'srcs/docker-compose.yml (shortened)', fr: 'srcs/docker-compose.yml (abrégé)' },
+    title: { en: 'Internal ports, secrets and volumes', fr: 'Ports internes, secrets et volumes' },
+    text: {
+      en: 'The database uses expose, not ports: nothing outside the bridge network can reach it. Its passwords arrive as files in /run/secrets, and its data lives on a volume that survives the container.',
+      fr: "La base de données utilise expose, pas ports : rien en dehors du réseau bridge ne peut l'atteindre. Ses mots de passe arrivent sous forme de fichiers dans /run/secrets, et ses données vivent sur un volume qui survit au conteneur.",
+    },
+    code: `mariadb:
+  build: ./requirements/mariadb
+  expose:
+    - "3306"          # internal only
+  networks:
+    - inception_net
+  secrets:
+    - db_password     # -> /run/secrets/db_password
+    - db_root_password
+  volumes:
+    - mariadb_data:/var/lib/mysql
+  restart: unless-stopped`,
+  },
+  {
+    file: { en: 'srcs/requirements/wordpress/tools/wp_setup.sh (shortened)', fr: 'srcs/requirements/wordpress/tools/wp_setup.sh (abrégé)' },
+    title: { en: 'Wait, install once, then hand over PID 1', fr: 'Attendre, installer une fois, puis céder le PID 1' },
+    text: {
+      en: 'WordPress waits for the database, installs only if wp-config.php is missing, then replaces the shell with PHP-FPM in the foreground so stop signals reach it.',
+      fr: "WordPress attend la base de données, ne s'installe que si wp-config.php est absent, puis remplace le shell par PHP-FPM au premier plan pour que les signaux d'arrêt lui parviennent.",
+    },
+    code: `DB_PASSWORD=$(cat /run/secrets/db_password)
+
+until nc -z mariadb 3306; do
+    sleep 2
+done
+
+if [ ! -f /var/www/html/wp-config.php ]; then
+    # … download WordPress and wp-cli …
+    wp config create --dbhost="$DB_HOST" \\
+        --dbpass="$DB_PASSWORD" --allow-root
+    wp core install --url="https://ael-gady.42.fr" …
+    wp plugin install redis-cache --activate
+fi
+
+exec php-fpm83 -F`,
+  },
+];
+
+const t = {
+  en: {
+    title: `Inception, DevOps case study, ${profile.name}`,
+    back: 'Back to the portfolio',
+    tag: 'DevOps case study',
+    role: 'My role',
+    roleValue: 'Designed and built it alone',
+    context: 'Context',
+    code: 'Code',
+    numbers: 'Inception in numbers',
+    problemTag: 'The problem',
+    problemTitle: 'One server, everything mixed together',
+    before: 'Before',
+    built: 'What I built',
+    archTitle: 'How a request gets in',
+    archText: "Every service sits on one private bridge network. The tags show each service's port; only the client row is reachable from outside.",
+    archLabel: 'Inception architecture, from the client down to the volumes',
+    archCaption: 'Requests travel top to bottom. In green: the only container published on 443.',
+    decTag: 'Engineering decisions',
+    decTitle: 'Six decisions and why',
+    decText: 'Each one answers a concrete way the stack could fail or leak.',
+    risk: 'Risk',
+    decision: 'Decision',
+    codeTag: 'From the code',
+    codeTitle: 'Three files that carry the design',
+    opsTag: 'Operations',
+    opsTitle: 'Run it with one command',
+    opsText: 'A Makefile wraps Docker Compose, so the stack is built, inspected and torn down the same way every time.',
+    extras: 'Beyond the required three services',
+    skillsTag: 'Skills shown',
+    skillsTitle: 'What this project proves',
+    readCode: 'Read the code on GitHub',
+    resume: 'View my resume',
+  },
+  fr: {
+    title: `Inception, étude de cas DevOps, ${profile.name}`,
+    back: 'Retour au portfolio',
+    tag: 'Étude de cas DevOps',
+    role: 'Mon rôle',
+    roleValue: 'Conçu et construit seul',
+    context: 'Contexte',
+    code: 'Code',
+    numbers: 'Inception en chiffres',
+    problemTag: 'Le problème',
+    problemTitle: 'Un seul serveur, tout est mélangé',
+    before: 'Avant',
+    built: "Ce que j'ai construit",
+    archTitle: 'Comment une requête entre',
+    archText: "Tous les services sont sur un seul réseau bridge privé. Les étiquettes indiquent le port de chaque service ; seule la ligne client est accessible de l'extérieur.",
+    archLabel: "Architecture d'Inception, du client jusqu'aux volumes",
+    archCaption: 'Les requêtes vont de haut en bas. En vert : le seul conteneur publié sur le port 443.',
+    decTag: "Décisions d'ingénierie",
+    decTitle: 'Six décisions et leurs raisons',
+    decText: 'Chacune répond à une façon concrète dont la stack pourrait tomber en panne ou laisser fuiter des données.',
+    risk: 'Risque',
+    decision: 'Décision',
+    codeTag: 'Extrait du code',
+    codeTitle: 'Trois fichiers qui portent la conception',
+    opsTag: 'Exploitation',
+    opsTitle: 'Tout lancer en une commande',
+    opsText: 'Un Makefile enveloppe Docker Compose : la stack est construite, inspectée et démontée de la même façon à chaque fois.',
+    extras: 'Au-delà des trois services obligatoires',
+    skillsTag: 'Compétences démontrées',
+    skillsTitle: 'Ce que ce projet prouve',
+    readCode: 'Lire le code sur GitHub',
+    resume: 'Voir mon CV',
+  },
+}[lang];
+---
+<Base title={t.title} description={inception.oneLiner}>
+  <div class="shell">
+    <Sidebar />
+    <main id="main" class="main">
+      <TopBar home={false} />
+
+      <section class="card hero" aria-labelledby="cs-title">
+        <a class="back link" href={localize(lang, '/#devops')}>{t.back}</a>
+        <span class="tag">{t.tag}</span>
+        <h2 id="cs-title" class="cs-title">Inception</h2>
+        <p class="intro">{inception.oneLiner}</p>
+        <dl class="meta">
+          <div class="tile"><dt>{t.role}</dt><dd>{t.roleValue}</dd></div>
+          <div class="tile"><dt>{t.context}</dt><dd>{inception.context}</dd></div>
+          <div class="tile"><dt>{t.code}</dt><dd><a href={inception.links.code} target="_blank" rel="noopener">github.com/gadyry/Ince-ption</a></dd></div>
+        </dl>
+      </section>
+
+      <section class="numbers" aria-label={t.numbers}>
+        <ul>
+          {inception.numbers.map((n) => <li><b>{n.value}</b><span>{n.label}</span></li>)}
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="problem-title">
+        <div class="card-head">
+          <span class="tag">{t.problemTag}</span>
+          <h2 id="problem-title">{t.problemTitle}</h2>
+        </div>
+        <div class="two">
+          <div class="panel"><h3>{t.before}</h3><p>{inception.problem}</p></div>
+          <div class="panel panel--good"><h3>{t.built}</h3><p>{inception.solution}</p></div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="arch-title">
+        <div class="card-head">
+          <span class="tag">Architecture</span>
+          <h2 id="arch-title">{t.archTitle}</h2>
+          <p>{t.archText}</p>
+        </div>
+        <Architecture
+          layers={inception.layers}
+          label={t.archLabel}
+          caption={t.archCaption}
+        />
+      </section>
+
+      <section class="card" id="decisions" aria-labelledby="dec-title">
+        <div class="card-head">
+          <span class="tag">{t.decTag}</span>
+          <h2 id="dec-title">{t.decTitle}</h2>
+          <p>{t.decText}</p>
+        </div>
+        <ol class="dec">
+          {inception.decisions.map((d, i) => (
+            <li>
+              <span class="dnum">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{d.title}</h3>
+              <div class="risk"><span>{t.risk}</span><p>{d.problem}</p></div>
+              <div class="fix"><span>{t.decision}</span><p>{d.decision}</p></div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="card" aria-labelledby="code-title">
+        <div class="card-head">
+          <span class="tag">{t.codeTag}</span>
+          <h2 id="code-title">{t.codeTitle}</h2>
+        </div>
+        <div class="excerpts">
+          {excerpts.map((e) => (
+            <article class="excerpt">
+              <div class="ex-text">
+                <h3>{e.title[lang]}</h3>
+                <p>{e.text[lang]}</p>
+              </div>
+              <figure class="code">
+                <figcaption>{e.file[lang]}</figcaption>
+                <pre><code>{e.code}</code></pre>
+              </figure>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="ops-title">
+        <div class="card-head">
+          <span class="tag">{t.opsTag}</span>
+          <h2 id="ops-title">{t.opsTitle}</h2>
+          <p>{t.opsText}</p>
+        </div>
+        <ul class="runbook">
+          {inception.runbook.map((r) => (
+            <li><code>{r.cmd}</code><span>{r.text}</span></li>
+          ))}
+        </ul>
+        <h3 class="sub">{t.extras}</h3>
+        <ul class="extras">
+          {inception.extras.map((x, i) => (
+            <li class="tile">
+              <h4>{x.title}</h4>
+              <p>{x.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="skills-title">
+        <div class="card-head">
+          <span class="tag">{t.skillsTag}</span>
+          <h2 id="skills-title">{t.skillsTitle}</h2>
+        </div>
+        <ul class="chips big">
+          {inception.skills.map((s) => <li>{s}</li>)}
+        </ul>
+        <div class="foot">
+          <a class="btn" href={inception.links.code} target="_blank" rel="noopener">{t.readCode}</a>
+          <a class="btn btn--ghost" href={lang === 'fr' ? profile.cvFr : profile.cv} download data-resume={lang === 'fr' ? 'fr' : 'fullstack'} aria-haspopup="dialog">{t.resume}</a>
+        </div>
+      </section>
+
+      <Contact />
+    </main>
+  </div>
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    gap: 20px;
+  }
+  .back {
+    justify-self: start;
+    font-size: 15px;
+  }
+  .cs-title {
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    line-height: 0.9;
+  }
+  .intro {
+    max-width: 62ch;
+    font-size: 1.2rem;
+    color: var(--ink-2);
+  }
+  .meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .meta .tile {
+    display: grid;
+    gap: 8px;
+    padding: 20px;
+    border-radius: var(--radius-s);
+    background: var(--surface-2);
+  }
+  .meta dt {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .meta dd {
+    font-weight: 600;
+    font-size: 1.05rem;
+    overflow-wrap: anywhere;
+  }
+  .meta a {
+    color: var(--accent-text);
+    text-decoration: none;
+  }
+
+  .numbers {
+    border-radius: var(--radius);
+    background: var(--green);
+    color: var(--on-block);
+    overflow: hidden;
+  }
+  .numbers ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .numbers li {
+    display: grid;
+    align-content: end;
+    gap: 6px;
+    padding: 28px 24px;
+    border-left: 2px solid color-mix(in srgb, var(--navy) 18%, transparent);
+  }
+  .numbers li:first-child {
+    border-left: 0;
+  }
+  .numbers b {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(2.6rem, 4.4vw, 4rem);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+  }
+  .numbers span {
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  .two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .panel {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    padding: 24px;
+    border-radius: var(--radius-s);
+    background: var(--surface-2);
+  }
+  .panel h3 {
+    font-size: 1.3rem;
+  }
+  .panel p {
+    color: var(--ink-2);
+  }
+  .panel--good {
+    box-shadow: inset 0 0 0 2px var(--green);
+  }
+  .panel--good h3 {
+    color: var(--accent-text);
+  }
+
+  .dec {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .dec li {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'num title title'
+      'num risk fix';
+    gap: 12px 20px;
+    padding: 24px;
+    border-radius: var(--radius-s);
+    background: var(--surface-2);
+  }
+  .dnum {
+    grid-area: num;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--accent-text);
+  }
+  .dec h3 {
+    grid-area: title;
+    font-size: 1.35rem;
+  }
+  .risk {
+    grid-area: risk;
+  }
+  .fix {
+    grid-area: fix;
+  }
+  .risk,
+  .fix {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+  }
+  .risk span,
+  .fix span {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .fix span {
+    color: var(--accent-text);
+  }
+  .risk p,
+  .fix p {
+    color: var(--ink-2);
+    font-size: 15px;
+  }
+
+  .excerpts {
+    display: grid;
+    gap: 28px;
+  }
+  .excerpt {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: 24px;
+    align-items: start;
+  }
+  .excerpt + .excerpt {
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+  .ex-text {
+    display: grid;
+    gap: 10px;
+  }
+  .ex-text h3 {
+    font-size: 1.35rem;
+  }
+  .ex-text p {
+    color: var(--ink-2);
+  }
+  .code figcaption {
+    margin: 0 0 10px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  pre {
+    margin: 0;
+    padding: 22px;
+    overflow-x: auto;
+    border-radius: var(--radius-s);
+    background: var(--navy);
+    border: 1px solid var(--line);
+    border-left: 6px solid var(--green);
+    color: #e4e4e7;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .runbook {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .runbook li {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 14px;
+    align-items: center;
+    padding: 14px 16px;
+    border-radius: var(--radius-s);
+    background: var(--surface-2);
+  }
+  .runbook code {
+    justify-self: start;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--navy);
+    color: var(--green);
+    font-family: var(--font-mono);
+    font-size: 14px;
+  }
+  .runbook span {
+    color: var(--ink-2);
+    font-size: 15px;
+  }
+  .sub {
+    margin: 36px 0 16px;
+    font-size: 1.4rem;
+  }
+  .extras {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .extras .tile {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    padding: 20px;
+    border-radius: var(--radius-s);
+    background: var(--surface-2);
+  }
+  .extras h4 {
+    font-size: 1.2rem;
+  }
+  .extras p {
+    font-size: 15px;
+    color: var(--ink-2);
+    line-height: 1.45;
+  }
+
+  .chips.big li {
+    font-size: 15px;
+    padding: 7px 14px;
+  }
+  .foot {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  @media (max-width: 1100px) {
+    .extras {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .excerpt {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 900px) {
+    .meta,
+    .two,
+    .runbook {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .numbers ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .numbers li:nth-child(3) {
+      border-left: 0;
+    }
+    .dec li {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'num' 'title' 'risk' 'fix';
+    }
+  }
+  @media (max-width: 520px) {
+    .extras {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+  }
+</style>

@@ -1,35 +1,38 @@
 ---
-import { sehaty } from '../data/profile';
+import { getLang, content, t as tr, localize } from '../i18n';
+const lang = getLang(Astro.url);
+const t = tr(lang);
+const { sehaty } = content(lang);
 import Workspaces from './Workspaces.astro';
 
 const [dashboard, booking] = sehaty.images;
 const star = [
-  { key: 'Situation', text: sehaty.myWork.situation },
-  { key: 'Task', text: sehaty.myWork.task },
+  { key: t.flagship.star.situation, text: sehaty.myWork.situation },
+  { key: t.flagship.star.task, text: sehaty.myWork.task },
 ];
 ---
 <section class="card" id="sehaty" aria-labelledby="sehaty-title">
   <div class="top">
     <div class="card-head">
-      <span class="tag">Software engineering project</span>
-      <h2 id="sehaty-title">Sehaty, a clinic operations platform</h2>
+      <span class="tag">{t.flagship.tag}</span>
+      <h2 id="sehaty-title">{t.flagship.title}</h2>
       <p>{sehaty.oneLiner}</p>
     </div>
     <dl class="meta">
-      <div><dt>My role</dt><dd>{sehaty.myRole}</dd></div>
-      <div><dt>Team</dt><dd>Five developers, 1337, 2026</dd></div>
-      <div><dt>Stack</dt><dd>NestJS, React, PostgreSQL, Socket.IO</dd></div>
+      <div><dt>{t.flagship.role}</dt><dd>{sehaty.myRole}</dd></div>
+      <div><dt>{t.flagship.team}</dt><dd>{t.flagship.teamValue}</dd></div>
+      <div><dt>{t.flagship.stack}</dt><dd>NestJS, React, PostgreSQL, Socket.IO</dd></div>
     </dl>
   </div>
 
   <div class="shots">
     <figure class="shot shot--main">
       <img src={booking.src} alt={booking.alt} width={booking.width} height={booking.height} loading="lazy" />
-      <figcaption>Booking: the patient picks a slot and holds it for five minutes</figcaption>
+      <figcaption>{t.flagship.bookingCaption}</figcaption>
     </figure>
     <figure class="shot shot--side">
       <img src={dashboard.src} alt={dashboard.alt} width={dashboard.width} height={dashboard.height} loading="lazy" />
-      <figcaption>Dashboard: a request waiting for reception review</figcaption>
+      <figcaption>{t.flagship.dashboardCaption}</figcaption>
     </figure>
   </div>
 
@@ -41,13 +44,13 @@ const star = [
       </div>
     ))}
     <div class="star-item star-item--wide">
-      <span class="star-key">Action</span>
+      <span class="star-key">{t.flagship.star.action}</span>
       <ul>
         {sehaty.myWork.actions.slice(0, 4).map((a) => <li>{a}</li>)}
       </ul>
     </div>
     <div class="star-item star-item--result">
-      <span class="star-key">Result</span>
+      <span class="star-key">{t.flagship.star.result}</span>
       <p>{sehaty.myWork.result}</p>
     </div>
   </div>
@@ -57,8 +60,8 @@ const star = [
   </div>
 
   <div class="foot">
-    <a class="btn" href={sehaty.links.caseStudy}>Read the full case study</a>
-    <a class="btn btn--ghost" href={sehaty.links.code} target="_blank" rel="noopener">Code on GitHub</a>
+    <a class="btn" href={sehaty.links.caseStudy}>{t.flagship.readCase}</a>
+    <a class="btn btn--ghost" href={sehaty.links.code} target="_blank" rel="noopener">{t.flagship.code}</a>
   </div>
 </section>
 

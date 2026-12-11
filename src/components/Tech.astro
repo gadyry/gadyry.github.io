@@ -1,10 +1,13 @@
 ---
-import { skills } from '../data/profile';
+import { getLang, content, t as tr } from '../i18n';
+const lang = getLang(Astro.url);
+const t = tr(lang);
+const { skills } = content(lang);
 ---
 <section class="card" id="stack" aria-labelledby="stack-main-title">
   <div class="card-head">
-    <span class="tag">Technologies</span>
-    <h2 id="stack-main-title">The tools behind this work</h2>
+    <span class="tag">{t.tech.tag}</span>
+    <h2 id="stack-main-title">{t.tech.title}</h2>
   </div>
   <ul class="groups">
     {skills.map((g, i) => (
