@@ -49,7 +49,7 @@ export const where = {
     { term: 'Studying', detail: '1337 Coding School, UM6P (42 Network), since 2024' },
     { term: 'Degree', detail: 'Licence in Mathematics and Computer Science, Ibn Zohr University, 2024' },
     { term: 'Before that', detail: 'Baccalaureate in Mathematical Sciences A, 2020' },
-    { term: 'Languages', detail: 'Arabic (native), English (professional), French (intermediate)' },
+    { term: 'Languages', detail: 'Arabic (native), English and French (professional working proficiency)' },
   ],
 };
 
@@ -286,11 +286,13 @@ export const projects = [
 export const skills = [
   { group: 'Backend', items: ['NestJS', 'Node.js', 'REST APIs', 'Prisma ORM', 'Socket.IO', 'JWT / RBAC'] },
   { group: 'Frontend', items: ['React', 'TypeScript', 'Vite', 'Tailwind', 'HTML / CSS', 'i18n & RTL', 'Responsive design'] },
-  { group: 'Testing', items: ['Jest', 'Vitest', 'Playwright'] },
+  { group: 'Testing & CI/CD', items: ['Jest', 'Vitest', 'Playwright', 'GitHub Actions', 'Git', 'Pull requests', 'Code review'] },
   { group: 'Data', items: ['PostgreSQL', 'Transactions & locking', 'MariaDB', 'Redis', 'MinIO'] },
   { group: 'Architecture', items: ['Domain modeling', 'UML sequence diagrams', 'UML use case diagrams', 'UML activity diagrams', 'Database diagrams (ER)', 'State machines', 'Event-driven design', 'Access control'] },
-  { group: 'DevOps', items: ['Docker', 'Docker Compose', 'Dockerfile', 'NGINX', 'TLS / OpenSSL', 'Docker secrets', 'cAdvisor', 'CI/CD', 'GitHub Actions', 'Make', 'Linux'] },
-  { group: 'Languages', items: ['TypeScript', 'JavaScript', 'C', 'C++', 'SQL', 'Bash'] },
+  { group: 'DevOps', items: ['Docker', 'Docker Compose', 'Dockerfile', 'NGINX', 'TLS / OpenSSL', 'Docker secrets', 'cAdvisor', 'Make'] },
+  { group: 'Systems & networking', items: ['Linux / Unix', 'Bash', 'SSH', 'TCP/IP', 'HTTP', 'Unix processes', 'Virtualization'] },
+  { group: 'Languages', items: ['TypeScript', 'JavaScript', 'C', 'C++', 'SQL', 'Bash', 'Algorithms', 'Data structures', 'OOP'] },
+  { group: 'AI tools', items: ['Claude Code', 'Codex'] },
 ];
 
 export const education = [
@@ -299,7 +301,7 @@ export const education = [
   { school: 'Baccalaureate', degree: 'Mathematical Sciences A', period: '2020' },
 ];
 
-export const languages = ['Arabic — native', 'English — professional', 'French — intermediate'];
+export const languages = ['Arabic — native', 'English — professional working proficiency', 'French — professional working proficiency'];
 
 // ─────────────────────────────────────────────────────────────
 //  DevOps case study — rendered at /work/inception

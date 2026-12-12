@@ -49,7 +49,7 @@ export const where: typeof EN.where = {
     { term: 'Études', detail: '1337 Coding School, UM6P (42 Network), depuis 2024' },
     { term: 'Diplôme', detail: 'Licence en Mathématiques et Informatique, Université Ibn Zohr, 2024' },
     { term: 'Avant cela', detail: 'Baccalauréat Sciences Mathématiques A, 2020' },
-    { term: 'Langues', detail: 'Arabe (langue maternelle), anglais (professionnel), français (intermédiaire)' },
+    { term: 'Langues', detail: 'Arabe (langue maternelle), anglais et français (compétence professionnelle)' },
   ],
 };
 
@@ -280,11 +280,13 @@ export const projects: typeof EN.projects = [
 export const skills: typeof EN.skills = [
   { group: 'Backend', items: ['NestJS', 'Node.js', 'API REST', 'Prisma ORM', 'Socket.IO', 'JWT / RBAC'] },
   { group: 'Frontend', items: ['React', 'TypeScript', 'Vite', 'Tailwind', 'HTML / CSS', 'i18n & RTL', 'Responsive design'] },
-  { group: 'Tests', items: ['Jest', 'Vitest', 'Playwright'] },
+  { group: 'Tests & CI/CD', items: ['Jest', 'Vitest', 'Playwright', 'GitHub Actions', 'Git', 'Pull requests', 'Revue de code'] },
   { group: 'Données', items: ['PostgreSQL', 'Transactions & verrous', 'MariaDB', 'Redis', 'MinIO'] },
   { group: 'Architecture', items: ['Modélisation métier', 'Diagrammes de séquence UML', "Diagrammes de cas d'utilisation UML", "Diagrammes d'activité UML", 'Diagrammes de base de données (EA)', 'Machines à états', 'Conception événementielle', "Contrôle d'accès"] },
-  { group: 'DevOps', items: ['Docker', 'Docker Compose', 'Dockerfile', 'NGINX', 'TLS / OpenSSL', 'Docker secrets', 'cAdvisor', 'CI/CD', 'GitHub Actions', 'Make', 'Linux'] },
-  { group: 'Langages', items: ['TypeScript', 'JavaScript', 'C', 'C++', 'SQL', 'Bash'] },
+  { group: 'DevOps', items: ['Docker', 'Docker Compose', 'Dockerfile', 'NGINX', 'TLS / OpenSSL', 'Docker secrets', 'cAdvisor', 'Make'] },
+  { group: 'Systèmes & réseaux', items: ['Linux / Unix', 'Bash', 'SSH', 'TCP/IP', 'HTTP', 'Processus Unix', 'Virtualisation'] },
+  { group: 'Langages', items: ['TypeScript', 'JavaScript', 'C', 'C++', 'SQL', 'Bash', 'Algorithmique', 'Structures de données', 'POO'] },
+  { group: 'Outils IA', items: ['Claude Code', 'Codex'] },
 ];
 
 export const education: typeof EN.education = [
@@ -293,7 +295,7 @@ export const education: typeof EN.education = [
   { school: 'Baccalauréat', degree: 'Sciences Mathématiques A', period: '2020' },
 ];
 
-export const languages: typeof EN.languages = ['Arabe — langue maternelle', 'Anglais — professionnel', 'Français — intermédiaire'];
+export const languages: typeof EN.languages = ['Arabe — langue maternelle', 'Anglais — compétence professionnelle', 'Français — compétence professionnelle'];
 
 export const inception: typeof EN.inception = {
   name: 'Inception',
