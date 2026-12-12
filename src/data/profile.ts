@@ -268,10 +268,10 @@ export const projects = [
   },
   {
     name: 'IRC Chat Server',
-    kind: 'Networking, 1337 ft_irc',
+    kind: 'Networking, 1337 ft_irc, team of two',
     problem: 'Many clients must chat at the same time on a single thread, and one slow client must never block the others.',
-    text: 'A multi-client chat server in C++98 that implements the IRC protocol and works with standard IRC clients, using non-blocking sockets and poll()-based I/O multiplexing.',
-    stack: ['C++98', 'TCP/IP', 'Unix sockets', 'poll()'],
+    text: "A multi-client chat server in C++98 that implements the IRC protocol and works with standard IRC clients, using non-blocking sockets and poll()-based I/O multiplexing. For the bonus I designed and built MovieBot, a movie chatbot that lives in the chat: message it for a film recommendation, a film's details or a famous quote, from its own database of 122 movies and 393 quotes.",
+    stack: ['C++98', 'TCP/IP', 'Unix sockets', 'poll()', 'IRC bot'],
     link: 'https://github.com/gadyry/ft_irc',
   },
   {

@@ -262,10 +262,10 @@ export const projects: typeof EN.projects = [
   },
   {
     name: 'Serveur de chat IRC',
-    kind: 'Réseau, ft_irc à 1337',
+    kind: 'Réseau, ft_irc à 1337, en binôme',
     problem: 'De nombreux clients doivent discuter en même temps sur un seul thread, et un client lent ne doit jamais bloquer les autres.',
-    text: "Un serveur de chat multi-clients en C++98 qui implémente le protocole IRC et fonctionne avec les clients IRC standards, grâce à des sockets non bloquantes et au multiplexage d'E/S avec poll().",
-    stack: ['C++98', 'TCP/IP', 'Sockets Unix', 'poll()'],
+    text: "Un serveur de chat multi-clients en C++98 qui implémente le protocole IRC et fonctionne avec les clients IRC standards, grâce à des sockets non bloquantes et au multiplexage d'E/S avec poll(). En bonus, j'ai conçu et construit MovieBot, un chatbot cinéma intégré au chat : on lui écrit pour obtenir une recommandation de film, la fiche d'un film ou une réplique culte, grâce à sa propre base de 122 films et 393 citations.",
+    stack: ['C++98', 'TCP/IP', 'Sockets Unix', 'poll()', 'Bot IRC'],
     link: 'https://github.com/gadyry/ft_irc',
   },
   {
